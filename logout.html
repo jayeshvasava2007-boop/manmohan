@@ -1,0 +1,21 @@
+<?php
+/**
+ * Admin Logout Handler
+ * Sans Digital Work - SDW
+ */
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/security.php';
+require_once __DIR__ . '/../includes/auth.php';
+
+// Setup secure session BEFORE starting it
+setupSecureSession();
+session_start();
+
+adminLogout();
+
+// Add flash message for logout confirmation
+$_SESSION['logout_message'] = 'You have been securely logged out.';
+
+header('Location: login.php');
+exit();
+?>
